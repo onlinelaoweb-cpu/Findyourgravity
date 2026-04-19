@@ -1,0 +1,1133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Find Your Gravity – Scholars' Hub | Maths & Science Tuition, Gaur City 2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy:   #050c2e;
+    --deep:   #091444;
+    --mid:    #0d1f6e;
+    --blue:   #1a56db;
+    --cyan:   #22d3ee;
+    --gold:   #f59e0b;
+    --white:  #ffffff;
+    --offwhite: #e8edf8;
+    --muted:  #94a3b8;
+    --card:   rgba(255,255,255,0.04);
+    --border: rgba(255,255,255,0.08);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--navy);
+    color: var(--white);
+    overflow-x: hidden;
+    line-height: 1.6;
+  }
+
+  /* ─── CANVAS BG ─── */
+  #bg-canvas {
+    position: fixed; inset: 0;
+    z-index: 0; pointer-events: none;
+    opacity: 0.35;
+  }
+
+  /* ─── NAV ─── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0;
+    z-index: 999;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1rem 5%;
+    background: rgba(5,12,46,0.85);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+    transition: all 0.3s;
+  }
+  .logo {
+    display: flex; align-items: center; gap: 0.7rem;
+    text-decoration: none;
+  }
+  .logo-icon {
+    width: 42px; height: 42px;
+    background: linear-gradient(135deg, var(--blue), var(--cyan));
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Syne', sans-serif;
+    font-weight: 800; font-size: 1.3rem;
+    color: white;
+    box-shadow: 0 0 20px rgba(34,211,238,0.4);
+    flex-shrink: 0;
+  }
+  .logo-text { font-family: 'Syne', sans-serif; line-height: 1.1; }
+  .logo-text span:first-child { font-size: 1rem; font-weight: 700; color: var(--white); }
+  .logo-text span:last-child { display: block; font-size: 0.65rem; font-weight: 400; color: var(--cyan); letter-spacing: 0.05em; }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a { color: var(--offwhite); text-decoration: none; font-size: 0.9rem; font-weight: 500; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--cyan); }
+  .nav-cta {
+    background: linear-gradient(135deg, var(--blue), var(--cyan));
+    color: white; border: none; padding: 0.55rem 1.4rem;
+    border-radius: 8px; font-weight: 600; font-size: 0.9rem;
+    cursor: pointer; transition: all 0.2s; text-decoration: none;
+    white-space: nowrap;
+  }
+  .nav-cta:hover { transform: translateY(-2px); box-shadow: 0 8px 25px rgba(26,86,219,0.5); }
+  .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+  .hamburger span { width: 25px; height: 2px; background: white; border-radius: 2px; transition: all 0.3s; }
+
+  /* ─── HERO ─── */
+  .hero {
+    position: relative; z-index: 1;
+    min-height: 100vh;
+    display: flex; align-items: center;
+    padding: 7rem 5% 4rem;
+    overflow: hidden;
+  }
+  .hero-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    align-items: center; gap: 4rem;
+    max-width: 1200px; margin: 0 auto; width: 100%;
+  }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    background: rgba(34,211,238,0.1);
+    border: 1px solid rgba(34,211,238,0.3);
+    color: var(--cyan); padding: 0.4rem 1rem;
+    border-radius: 50px; font-size: 0.8rem; font-weight: 600;
+    margin-bottom: 1.5rem; letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+  .hero-badge::before { content: '✦'; font-size: 0.7rem; }
+  h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(2.8rem, 5vw, 4.2rem);
+    font-weight: 800; line-height: 1.05;
+    margin-bottom: 1.5rem;
+  }
+  h1 .accent { color: var(--cyan); }
+  h1 .underline-gold { 
+    position: relative; display: inline-block; color: var(--gold);
+  }
+  h1 .underline-gold::after {
+    content: ''; position: absolute; bottom: -4px; left: 0; right: 0; height: 3px;
+    background: var(--gold); border-radius: 2px;
+  }
+  .hero-desc {
+    color: var(--muted); font-size: 1.1rem; font-weight: 400;
+    margin-bottom: 2.5rem; max-width: 480px;
+  }
+  .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn-primary {
+    background: linear-gradient(135deg, var(--blue) 0%, var(--cyan) 100%);
+    color: white; padding: 0.9rem 2rem; border-radius: 10px;
+    font-weight: 700; font-size: 1rem; text-decoration: none;
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    transition: all 0.3s; border: none; cursor: pointer;
+    box-shadow: 0 4px 20px rgba(26,86,219,0.4);
+  }
+  .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 10px 35px rgba(26,86,219,0.6); }
+  .btn-secondary {
+    background: transparent; color: white;
+    padding: 0.9rem 2rem; border-radius: 10px;
+    font-weight: 600; font-size: 1rem; text-decoration: none;
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    border: 1px solid var(--border); transition: all 0.3s;
+  }
+  .btn-secondary:hover { border-color: var(--cyan); color: var(--cyan); background: rgba(34,211,238,0.05); }
+  .hero-stats {
+    display: flex; gap: 2.5rem; margin-top: 3rem;
+    padding-top: 2rem; border-top: 1px solid var(--border);
+  }
+  .stat-item { }
+  .stat-num {
+    font-family: 'Syne', sans-serif; font-size: 2rem; font-weight: 800;
+    background: linear-gradient(135deg, var(--cyan), var(--gold));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .stat-label { font-size: 0.8rem; color: var(--muted); font-weight: 500; }
+
+  /* Hero Visual */
+  .hero-visual {
+    position: relative; display: flex;
+    justify-content: center; align-items: center;
+  }
+  .orbit-container {
+    position: relative; width: 420px; height: 420px;
+  }
+  .orbit-core {
+    position: absolute; inset: 50%; transform: translate(-50%,-50%);
+    width: 140px; height: 140px;
+    background: linear-gradient(135deg, var(--blue), var(--cyan));
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Syne', sans-serif; font-size: 3.5rem; font-weight: 800;
+    box-shadow: 0 0 60px rgba(34,211,238,0.5), 0 0 120px rgba(26,86,219,0.3);
+    animation: pulse-core 3s ease-in-out infinite;
+  }
+  @keyframes pulse-core {
+    0%,100% { box-shadow: 0 0 60px rgba(34,211,238,0.5), 0 0 120px rgba(26,86,219,0.3); transform: translate(-50%,-50%) scale(1); }
+    50% { box-shadow: 0 0 80px rgba(34,211,238,0.7), 0 0 160px rgba(26,86,219,0.5); transform: translate(-50%,-50%) scale(1.05); }
+  }
+  .orbit {
+    position: absolute; inset: 0; border-radius: 50%;
+    border: 1px solid rgba(34,211,238,0.2);
+  }
+  .orbit-1 { animation: rotate1 8s linear infinite; }
+  .orbit-2 { inset: 40px; animation: rotate1 12s linear infinite reverse; border-color: rgba(245,158,11,0.2); }
+  .orbit-3 { inset: 80px; animation: rotate1 16s linear infinite; border-color: rgba(26,86,219,0.2); }
+  @keyframes rotate1 { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+  .orb-dot {
+    position: absolute; top: -5px; left: 50%;
+    width: 10px; height: 10px;
+    background: var(--cyan);
+    border-radius: 50%; transform: translateX(-50%);
+    box-shadow: 0 0 10px var(--cyan);
+  }
+  .orbit-2 .orb-dot { background: var(--gold); box-shadow: 0 0 10px var(--gold); }
+  .orbit-3 .orb-dot { background: var(--blue); box-shadow: 0 0 10px var(--blue); }
+  .float-card {
+    position: absolute;
+    background: rgba(255,255,255,0.06);
+    backdrop-filter: blur(12px);
+    border: 1px solid var(--border);
+    border-radius: 12px; padding: 0.7rem 1rem;
+    font-size: 0.8rem; white-space: nowrap;
+    animation: float-y 4s ease-in-out infinite;
+  }
+  .float-card:nth-child(1) { top: 20px; right: -20px; animation-delay: 0s; }
+  .float-card:nth-child(2) { bottom: 60px; left: -30px; animation-delay: 1.5s; }
+  .float-card:nth-child(3) { bottom: 20px; right: 20px; animation-delay: 0.8s; }
+  @keyframes float-y {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
+  }
+  .float-card .card-icon { font-size: 1.2rem; margin-bottom: 0.2rem; }
+  .float-card .card-val { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 1rem; color: var(--cyan); }
+  .float-card .card-sub { color: var(--muted); font-size: 0.72rem; }
+
+  /* ─── SECTION BASE ─── */
+  section { position: relative; z-index: 1; padding: 5rem 5%; }
+  .section-inner { max-width: 1200px; margin: 0 auto; }
+  .section-tag {
+    display: inline-block; background: rgba(34,211,238,0.1);
+    border: 1px solid rgba(34,211,238,0.25);
+    color: var(--cyan); font-size: 0.75rem; font-weight: 700;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    padding: 0.35rem 0.9rem; border-radius: 50px; margin-bottom: 1rem;
+  }
+  .section-title {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(1.9rem, 3.5vw, 2.7rem);
+    font-weight: 800; line-height: 1.15;
+    margin-bottom: 0.7rem;
+  }
+  .section-sub { color: var(--muted); font-size: 1rem; max-width: 540px; }
+  .text-center { text-align: center; }
+  .text-center .section-sub { margin: 0 auto; }
+  .highlight { color: var(--cyan); }
+  .highlight-gold { color: var(--gold); }
+
+  /* ─── MARQUEE ─── */
+  .marquee-wrap {
+    background: rgba(26,86,219,0.15); border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    padding: 0.9rem 0; overflow: hidden;
+  }
+  .marquee-track {
+    display: flex; gap: 3rem; width: max-content;
+    animation: marquee-run 20s linear infinite;
+    align-items: center;
+  }
+  .marquee-item {
+    display: flex; align-items: center; gap: 0.7rem;
+    font-size: 0.85rem; font-weight: 600; color: var(--offwhite);
+    white-space: nowrap;
+  }
+  .marquee-item span { color: var(--cyan); font-size: 1rem; }
+  @keyframes marquee-run { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+  /* ─── PROGRAMS ─── */
+  .programs-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem; margin-top: 3rem;
+  }
+  .prog-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px; padding: 2rem;
+    transition: all 0.3s; cursor: default;
+    position: relative; overflow: hidden;
+  }
+  .prog-card::before {
+    content: ''; position: absolute;
+    top: 0; left: 0; right: 0; height: 3px;
+    background: linear-gradient(90deg, var(--blue), var(--cyan));
+    transform: scaleX(0); transform-origin: left;
+    transition: transform 0.3s;
+  }
+  .prog-card:hover::before { transform: scaleX(1); }
+  .prog-card:hover {
+    background: rgba(26,86,219,0.1);
+    border-color: rgba(34,211,238,0.3);
+    transform: translateY(-5px);
+    box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+  }
+  .prog-icon {
+    width: 52px; height: 52px; border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.6rem; margin-bottom: 1.2rem;
+  }
+  .prog-card h3 { font-family: 'Syne', sans-serif; font-size: 1.15rem; font-weight: 700; margin-bottom: 0.5rem; }
+  .prog-card p { color: var(--muted); font-size: 0.9rem; line-height: 1.6; margin-bottom: 1rem; }
+  .prog-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .prog-tag {
+    background: rgba(255,255,255,0.06); border: 1px solid var(--border);
+    color: var(--offwhite); font-size: 0.72rem; font-weight: 500;
+    padding: 0.25rem 0.6rem; border-radius: 4px;
+  }
+
+  /* ─── WHY US ─── */
+  .why-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 4rem; align-items: center; margin-top: 1rem;
+  }
+  .why-visual {
+    background: linear-gradient(135deg, rgba(26,86,219,0.15), rgba(34,211,238,0.05));
+    border: 1px solid var(--border); border-radius: 20px;
+    padding: 2.5rem; position: relative; overflow: hidden;
+  }
+  .why-visual::before {
+    content: ''; position: absolute;
+    width: 250px; height: 250px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(26,86,219,0.3), transparent 70%);
+    top: -80px; right: -80px;
+  }
+  .big-number {
+    font-family: 'Syne', sans-serif; font-size: 7rem; font-weight: 800;
+    background: linear-gradient(135deg, var(--blue), var(--cyan));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    background-clip: text; line-height: 1;
+    margin-bottom: 0.5rem; opacity: 0.8;
+  }
+  .big-number-label { font-size: 1.1rem; font-weight: 600; color: var(--offwhite); margin-bottom: 2rem; }
+  .mini-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .mini-stat {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid var(--border);
+    border-radius: 12px; padding: 1rem;
+  }
+  .mini-stat .val {
+    font-family: 'Syne', sans-serif; font-size: 1.6rem; font-weight: 800;
+    color: var(--gold);
+  }
+  .mini-stat .lbl { font-size: 0.78rem; color: var(--muted); margin-top: 0.2rem; }
+  .why-list { display: flex; flex-direction: column; gap: 1.2rem; }
+  .why-item {
+    display: flex; gap: 1rem; align-items: flex-start;
+    padding: 1.2rem; border-radius: 12px;
+    border: 1px solid transparent;
+    transition: all 0.3s; background: transparent;
+  }
+  .why-item:hover {
+    background: var(--card); border-color: var(--border);
+  }
+  .why-icon {
+    width: 44px; height: 44px; border-radius: 10px;
+    background: linear-gradient(135deg, var(--blue), var(--cyan));
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.2rem; flex-shrink: 0;
+    box-shadow: 0 4px 15px rgba(26,86,219,0.4);
+  }
+  .why-item h4 { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 1rem; margin-bottom: 0.3rem; }
+  .why-item p { color: var(--muted); font-size: 0.88rem; }
+
+  /* ─── SUBJECTS ─── */
+  .subjects-section { background: rgba(255,255,255,0.015); }
+  .subjects-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 1rem; margin-top: 3rem;
+  }
+  .subj-card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 14px; padding: 1.5rem;
+    text-align: center; transition: all 0.3s; cursor: default;
+  }
+  .subj-card:hover {
+    border-color: rgba(34,211,238,0.3); transform: translateY(-4px);
+    background: rgba(26,86,219,0.1);
+  }
+  .subj-emoji { font-size: 2.5rem; margin-bottom: 0.8rem; display: block; }
+  .subj-card h4 { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 0.95rem; margin-bottom: 0.3rem; }
+  .subj-card p { color: var(--muted); font-size: 0.78rem; }
+
+  /* ─── BATCHES / FEES ─── */
+  .fees-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem; margin-top: 3rem;
+  }
+  .fee-card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 20px; padding: 2rem;
+    position: relative; transition: all 0.3s; overflow: hidden;
+  }
+  .fee-card.featured {
+    background: linear-gradient(135deg, rgba(26,86,219,0.25), rgba(34,211,238,0.1));
+    border-color: rgba(34,211,238,0.4);
+    box-shadow: 0 0 40px rgba(34,211,238,0.15);
+  }
+  .fee-badge {
+    position: absolute; top: -1px; right: 20px;
+    background: linear-gradient(135deg, var(--blue), var(--cyan));
+    color: white; font-size: 0.72rem; font-weight: 700;
+    padding: 0.35rem 0.9rem; border-radius: 0 0 8px 8px;
+    text-transform: uppercase; letter-spacing: 0.05em;
+  }
+  .fee-class { color: var(--muted); font-size: 0.8rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 0.5rem; }
+  .fee-title { font-family: 'Syne', sans-serif; font-size: 1.3rem; font-weight: 800; margin-bottom: 1.2rem; }
+  .fee-price { 
+    font-family: 'Syne', sans-serif; font-size: 2.2rem; font-weight: 800;
+    color: var(--cyan); margin-bottom: 0.3rem;
+  }
+  .fee-price sup { font-size: 1rem; vertical-align: super; }
+  .fee-price span { font-size: 0.9rem; color: var(--muted); font-weight: 400; }
+  .fee-divider { border: none; border-top: 1px solid var(--border); margin: 1.2rem 0; }
+  .fee-features { list-style: none; display: flex; flex-direction: column; gap: 0.6rem; margin-bottom: 1.5rem; }
+  .fee-features li {
+    display: flex; align-items: center; gap: 0.6rem;
+    font-size: 0.88rem; color: var(--offwhite);
+  }
+  .fee-features li::before { content: '✓'; color: var(--cyan); font-weight: 700; flex-shrink: 0; }
+  .fee-cta {
+    display: block; text-align: center;
+    background: linear-gradient(135deg, var(--blue), var(--cyan));
+    color: white; padding: 0.8rem;
+    border-radius: 10px; font-weight: 700; font-size: 0.9rem;
+    text-decoration: none; transition: all 0.2s;
+  }
+  .fee-cta:hover { transform: translateY(-2px); box-shadow: 0 8px 25px rgba(26,86,219,0.5); }
+  .fee-card:not(.featured) .fee-cta {
+    background: transparent; border: 1px solid var(--border);
+    color: var(--offwhite);
+  }
+  .fee-card:not(.featured) .fee-cta:hover {
+    border-color: var(--cyan); color: var(--cyan);
+    background: rgba(34,211,238,0.05);
+  }
+
+  /* ─── TESTIMONIALS ─── */
+  .testi-section { background: rgba(255,255,255,0.015); }
+  .testi-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+    gap: 1.5rem; margin-top: 3rem;
+  }
+  .testi-card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 16px; padding: 1.8rem; position: relative;
+    transition: all 0.3s;
+  }
+  .testi-card:hover { border-color: rgba(34,211,238,0.25); transform: translateY(-4px); }
+  .testi-card::before {
+    content: '"'; font-family: 'Syne', sans-serif;
+    font-size: 5rem; line-height: 1; color: var(--blue);
+    position: absolute; top: 0.5rem; left: 1.5rem;
+    opacity: 0.5;
+  }
+  .testi-stars { color: var(--gold); font-size: 0.85rem; margin-bottom: 1rem; letter-spacing: 2px; }
+  .testi-text { color: var(--offwhite); font-size: 0.92rem; line-height: 1.7; margin-bottom: 1.5rem; font-style: italic; }
+  .testi-author { display: flex; align-items: center; gap: 0.8rem; }
+  .testi-avatar {
+    width: 40px; height: 40px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--blue), var(--cyan));
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Syne', sans-serif; font-weight: 800; font-size: 0.9rem;
+    flex-shrink: 0;
+  }
+  .testi-name { font-weight: 700; font-size: 0.9rem; }
+  .testi-meta { color: var(--muted); font-size: 0.78rem; }
+
+  /* ─── LOCATION ─── */
+  .location-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: start; margin-top: 3rem; }
+  .loc-card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 16px; overflow: hidden;
+  }
+  .loc-map {
+    background: linear-gradient(135deg, rgba(26,86,219,0.3), rgba(34,211,238,0.1));
+    height: 260px; display: flex; align-items: center; justify-content: center;
+    font-size: 4rem; position: relative; overflow: hidden;
+  }
+  .loc-map::before {
+    content: ''; position: absolute; inset: 0;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60'%3E%3Ccircle cx='30' cy='30' r='29' fill='none' stroke='rgba(34,211,238,0.1)' stroke-width='1'/%3E%3Ccircle cx='30' cy='30' r='20' fill='none' stroke='rgba(34,211,238,0.07)' stroke-width='1'/%3E%3C/svg%3E") center/60px;
+  }
+  .map-pin-anim {
+    animation: pin-bounce 2s ease-in-out infinite;
+    filter: drop-shadow(0 4px 20px rgba(34,211,238,0.6));
+  }
+  @keyframes pin-bounce { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+  .loc-info { padding: 1.5rem; }
+  .loc-detail { display: flex; gap: 0.8rem; margin-bottom: 1rem; align-items: flex-start; }
+  .loc-icon {
+    width: 36px; height: 36px; border-radius: 8px;
+    background: rgba(34,211,238,0.1); border: 1px solid rgba(34,211,238,0.2);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1rem; flex-shrink: 0; color: var(--cyan);
+  }
+  .loc-detail h4 { font-weight: 600; font-size: 0.85rem; color: var(--offwhite); margin-bottom: 0.15rem; }
+  .loc-detail p { font-size: 0.82rem; color: var(--muted); }
+  .loc-right { display: flex; flex-direction: column; gap: 1rem; }
+  .contact-card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 14px; padding: 1.5rem;
+    display: flex; gap: 1rem; align-items: center;
+    transition: all 0.3s; text-decoration: none;
+  }
+  .contact-card:hover { border-color: rgba(34,211,238,0.3); background: rgba(26,86,219,0.1); transform: translateX(4px); }
+  .contact-card-icon {
+    width: 50px; height: 50px; border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.4rem; flex-shrink: 0;
+  }
+  .contact-card-icon.whatsapp { background: rgba(37,211,102,0.15); }
+  .contact-card-icon.call { background: rgba(26,86,219,0.15); }
+  .contact-card-icon.maps { background: rgba(245,158,11,0.15); }
+  .contact-card h4 { font-weight: 700; font-size: 0.9rem; margin-bottom: 0.2rem; }
+  .contact-card p { font-size: 0.82rem; color: var(--muted); }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: rgba(0,0,0,0.4);
+    border-top: 1px solid var(--border);
+    padding: 3rem 5% 2rem; position: relative; z-index: 1;
+  }
+  .footer-inner { max-width: 1200px; margin: 0 auto; }
+  .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 3rem; margin-bottom: 2.5rem; }
+  .footer-brand p { color: var(--muted); font-size: 0.88rem; margin: 1rem 0 1.5rem; max-width: 280px; }
+  .social-links { display: flex; gap: 0.8rem; }
+  .social-link {
+    width: 36px; height: 36px; border-radius: 8px;
+    background: var(--card); border: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.9rem; text-decoration: none; color: var(--muted);
+    transition: all 0.2s;
+  }
+  .social-link:hover { border-color: var(--cyan); color: var(--cyan); }
+  .footer-col h4 { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 0.9rem; margin-bottom: 1rem; color: var(--offwhite); }
+  .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 0.6rem; }
+  .footer-col ul li a { color: var(--muted); text-decoration: none; font-size: 0.85rem; transition: color 0.2s; }
+  .footer-col ul li a:hover { color: var(--cyan); }
+  .footer-bottom {
+    border-top: 1px solid var(--border); padding-top: 1.5rem;
+    display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 1rem;
+  }
+  .footer-bottom p { color: var(--muted); font-size: 0.82rem; }
+  .footer-bottom a { color: var(--cyan); text-decoration: none; }
+
+  /* ─── WHATSAPP FLOAT ─── */
+  .wa-float {
+    position: fixed; bottom: 2rem; right: 2rem; z-index: 1000;
+    background: #25D366;
+    width: 58px; height: 58px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.7rem; box-shadow: 0 4px 25px rgba(37,211,102,0.5);
+    text-decoration: none; transition: all 0.3s;
+    animation: wa-pulse 3s ease-in-out infinite;
+  }
+  .wa-float:hover { transform: scale(1.1); box-shadow: 0 8px 35px rgba(37,211,102,0.7); }
+  @keyframes wa-pulse {
+    0%,100% { box-shadow: 0 4px 25px rgba(37,211,102,0.5); }
+    50% { box-shadow: 0 4px 40px rgba(37,211,102,0.8), 0 0 0 10px rgba(37,211,102,0.1); }
+  }
+
+  /* ─── SCROLL ANIMATIONS ─── */
+  .reveal { opacity: 0; transform: translateY(30px); transition: all 0.6s ease; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 900px) {
+    .hero-grid, .why-grid, .location-grid, .footer-grid { grid-template-columns: 1fr; }
+    .hero-visual { display: none; }
+    .nav-links, .nav-cta { display: none; }
+    .hamburger { display: flex; }
+    .orbit-container { width: 300px; height: 300px; }
+  }
+  @media (max-width: 600px) {
+    .hero-stats { flex-direction: column; gap: 1rem; }
+    .mini-stats { grid-template-columns: 1fr 1fr; }
+    .footer-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Animated bg canvas -->
+<canvas id="bg-canvas"></canvas>
+
+<!-- WhatsApp Float -->
+<a href="https://wa.me/919XXXXXXXXX?text=Hi%2C%20I%20want%20to%20know%20about%20your%20tuition%20batches" class="wa-float" target="_blank" title="Chat on WhatsApp">💬</a>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="logo">
+    <div class="logo-icon">FG</div>
+    <div class="logo-text">
+      <span>Find Your Gravity</span>
+      <span>Scholars' Hub · Gaur City 2</span>
+    </div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#programs">Programs</a></li>
+    <li><a href="#why-us">Why Us</a></li>
+    <li><a href="#subjects">Subjects</a></li>
+    <li><a href="#fees">Batches</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="tel:+91XXXXXXXXXX" class="nav-cta">📞 Call Now</a>
+  <div class="hamburger" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap" style="margin-top:68px; position:relative; z-index:1;">
+  <div class="marquee-track">
+    <div class="marquee-item"><span>📐</span> Class 6 to 12 · CBSE / ICSE</div>
+    <div class="marquee-item"><span>🔬</span> Physics · Chemistry · Biology</div>
+    <div class="marquee-item"><span>📊</span> Mathematics · Statistics</div>
+    <div class="marquee-item"><span>🏠</span> Small Batch · Personal Attention</div>
+    <div class="marquee-item"><span>📍</span> B-1008, 16th Ave, Gaur City 2</div>
+    <div class="marquee-item"><span>⭐</span> Board Exam Specialization</div>
+    <div class="marquee-item"><span>🎯</span> IIT-JEE / NEET Foundation</div>
+    <!-- duplicate for seamless loop -->
+    <div class="marquee-item"><span>📐</span> Class 6 to 12 · CBSE / ICSE</div>
+    <div class="marquee-item"><span>🔬</span> Physics · Chemistry · Biology</div>
+    <div class="marquee-item"><span>📊</span> Mathematics · Statistics</div>
+    <div class="marquee-item"><span>🏠</span> Small Batch · Personal Attention</div>
+    <div class="marquee-item"><span>📍</span> B-1008, 16th Ave, Gaur City 2</div>
+    <div class="marquee-item"><span>⭐</span> Board Exam Specialization</div>
+    <div class="marquee-item"><span>🎯</span> IIT-JEE / NEET Foundation</div>
+  </div>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-grid">
+    <div>
+      <div class="hero-badge">Gaur City 2's Premier Science Hub</div>
+      <h1>
+        Where Students
+        <span class="accent"> Find Their</span>
+        <br>
+        <span class="underline-gold">Gravity</span>
+        in Science
+      </h1>
+      <p class="hero-desc">
+        Expert Maths & Science coaching for Class 6–12 students. Small batches, 
+        concept clarity, and board exam mastery — right in your neighbourhood.
+      </p>
+      <div class="hero-btns">
+        <a href="#fees" class="btn-primary">🚀 Join a Batch</a>
+        <a href="#contact" class="btn-secondary">📍 Find Us</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-item">
+          <div class="stat-num" data-target="500">500+</div>
+          <div class="stat-label">Students Taught</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num" data-target="95">95%</div>
+          <div class="stat-label">Board Pass Rate</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num" data-target="7">7+</div>
+          <div class="stat-label">Years Experience</div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="orbit-container">
+        <div class="orbit orbit-1"><div class="orb-dot"></div></div>
+        <div class="orbit orbit-2"><div class="orb-dot"></div></div>
+        <div class="orbit orbit-3"><div class="orb-dot"></div></div>
+        <div class="orbit-core">🎓</div>
+        <div class="float-card" style="top:20px;right:-30px;">
+          <div class="card-icon">📈</div>
+          <div class="card-val">95%</div>
+          <div class="card-sub">Board Success Rate</div>
+        </div>
+        <div class="float-card" style="bottom:60px;left:-40px;">
+          <div class="card-icon">⚡</div>
+          <div class="card-val">Live Doubt</div>
+          <div class="card-sub">Solving Sessions</div>
+        </div>
+        <div class="float-card" style="bottom:10px;right:10px;">
+          <div class="card-icon">🏆</div>
+          <div class="card-val">Top Rankers</div>
+          <div class="card-sub">Every Batch</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROGRAMS -->
+<section id="programs">
+  <div class="section-inner">
+    <div class="text-center reveal">
+      <span class="section-tag">Our Programs</span>
+      <h2 class="section-title">Courses That <span class="highlight">Build Champions</span></h2>
+      <p class="section-sub">Structured learning paths from foundation to competitive exam readiness.</p>
+    </div>
+    <div class="programs-grid">
+      <div class="prog-card reveal">
+        <div class="prog-icon" style="background:rgba(26,86,219,0.15);">🔢</div>
+        <h3>Mathematics Mastery</h3>
+        <p>From number systems to calculus — clear concept building with daily problem solving and shortcuts for board exams.</p>
+        <div class="prog-tags">
+          <span class="prog-tag">Class 6-10</span>
+          <span class="prog-tag">CBSE / ICSE</span>
+          <span class="prog-tag">Board Special</span>
+        </div>
+      </div>
+      <div class="prog-card reveal" style="transition-delay:0.1s">
+        <div class="prog-icon" style="background:rgba(34,211,238,0.1);">⚗️</div>
+        <h3>Science Trilogy</h3>
+        <p>Physics, Chemistry & Biology taught together for Class 9-10. Visual experiments, model building, and exam strategies.</p>
+        <div class="prog-tags">
+          <span class="prog-tag">Class 9-10</span>
+          <span class="prog-tag">PCB</span>
+          <span class="prog-tag">Practical Focus</span>
+        </div>
+      </div>
+      <div class="prog-card reveal" style="transition-delay:0.2s">
+        <div class="prog-icon" style="background:rgba(245,158,11,0.15);">🚀</div>
+        <h3>PCM Advanced — Class 11 & 12</h3>
+        <p>Deep-dive into Physics, Chemistry & Maths for board toppers. Includes NCERT mastery plus JEE/NEET foundation.</p>
+        <div class="prog-tags">
+          <span class="prog-tag">Class 11-12</span>
+          <span class="prog-tag">JEE Prep</span>
+          <span class="prog-tag">NEET Ready</span>
+        </div>
+      </div>
+      <div class="prog-card reveal" style="transition-delay:0.3s">
+        <div class="prog-icon" style="background:rgba(34,211,238,0.12);">🌱</div>
+        <h3>Foundation Batch</h3>
+        <p>Strong roots for Class 6, 7, 8 students. Build mental math, scientific thinking, and study habits early.</p>
+        <div class="prog-tags">
+          <span class="prog-tag">Class 6-8</span>
+          <span class="prog-tag">Foundation</span>
+          <span class="prog-tag">All Boards</span>
+        </div>
+      </div>
+      <div class="prog-card reveal" style="transition-delay:0.1s">
+        <div class="prog-icon" style="background:rgba(26,86,219,0.2);">📋</div>
+        <h3>Board Exam Crash Course</h3>
+        <p>Intensive 90-day programme before board exams. Revision, mock tests, paper analysis, and last-mile doubt clearing.</p>
+        <div class="prog-tags">
+          <span class="prog-tag">Class 10 & 12</span>
+          <span class="prog-tag">90 Days</span>
+          <span class="prog-tag">Exam Focused</span>
+        </div>
+      </div>
+      <div class="prog-card reveal" style="transition-delay:0.2s">
+        <div class="prog-icon" style="background:rgba(245,158,11,0.1);">💡</div>
+        <h3>One-on-One Mentoring</h3>
+        <p>Personalised sessions for students needing focused attention. Custom schedule, customised study plan, and rapid progress.</p>
+        <div class="prog-tags">
+          <span class="prog-tag">All Classes</span>
+          <span class="prog-tag">Custom Plan</span>
+          <span class="prog-tag">Home/Centre</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section id="why-us" style="background:rgba(255,255,255,0.015);">
+  <div class="section-inner">
+    <div class="why-grid">
+      <div class="why-visual reveal">
+        <div class="big-number">500<span style="color:var(--cyan)">+</span></div>
+        <div class="big-number-label">Students transformed since day one</div>
+        <div class="mini-stats">
+          <div class="mini-stat">
+            <div class="val">95%</div>
+            <div class="lbl">Board Pass Rate</div>
+          </div>
+          <div class="mini-stat">
+            <div class="val">15</div>
+            <div class="lbl">Students / Batch</div>
+          </div>
+          <div class="mini-stat">
+            <div class="val">7+</div>
+            <div class="lbl">Years in Gaur City 2</div>
+          </div>
+          <div class="mini-stat">
+            <div class="val">4.9★</div>
+            <div class="lbl">Google Rating</div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <span class="section-tag reveal">Why Find Your Gravity?</span>
+        <h2 class="section-title reveal">Learning That <span class="highlight">Actually</span> Sticks</h2>
+        <div class="why-list">
+          <div class="why-item reveal">
+            <div class="why-icon">🎯</div>
+            <div>
+              <h4>Concept-First Teaching</h4>
+              <p>No rote learning. Every formula is derived, every concept is visualised. Students understand the "why", not just the "what".</p>
+            </div>
+          </div>
+          <div class="why-item reveal" style="transition-delay:0.1s">
+            <div class="why-icon">👥</div>
+            <div>
+              <h4>Small Batches (Max 15)</h4>
+              <p>Every student gets direct attention. Doubts are solved on the spot — no student is left behind or ignored.</p>
+            </div>
+          </div>
+          <div class="why-item reveal" style="transition-delay:0.2s">
+            <div class="why-icon">📊</div>
+            <div>
+              <h4>Progress Reports to Parents</h4>
+              <p>Regular assessments and transparent performance reports so parents always know where their child stands.</p>
+            </div>
+          </div>
+          <div class="why-item reveal" style="transition-delay:0.3s">
+            <div class="why-icon">📍</div>
+            <div>
+              <h4>Right Here in Gaur City 2</h4>
+              <p>Walking distance from most towers — no long commute, no wasted time. Safe, convenient, and familiar neighbourhood.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SUBJECTS -->
+<section id="subjects" class="subjects-section">
+  <div class="section-inner">
+    <div class="text-center reveal">
+      <span class="section-tag">Subjects</span>
+      <h2 class="section-title">Every <span class="highlight">STEM Subject</span> Covered</h2>
+      <p class="section-sub">From Class 6 basics to Class 12 advanced — all under one roof.</p>
+    </div>
+    <div class="subjects-grid">
+      <div class="subj-card reveal"><span class="subj-emoji">📐</span><h4>Mathematics</h4><p>Class 6–12, All Boards</p></div>
+      <div class="subj-card reveal" style="transition-delay:.05s"><span class="subj-emoji">⚡</span><h4>Physics</h4><p>Class 9–12, CBSE/ICSE</p></div>
+      <div class="subj-card reveal" style="transition-delay:.1s"><span class="subj-emoji">⚗️</span><h4>Chemistry</h4><p>Class 9–12, CBSE/ICSE</p></div>
+      <div class="subj-card reveal" style="transition-delay:.15s"><span class="subj-emoji">🧬</span><h4>Biology</h4><p>Class 9–12, NEET Ready</p></div>
+      <div class="subj-card reveal" style="transition-delay:.2s"><span class="subj-emoji">🌍</span><h4>Science (General)</h4><p>Class 6–8, All Topics</p></div>
+      <div class="subj-card reveal" style="transition-delay:.25s"><span class="subj-emoji">📊</span><h4>Statistics</h4><p>Class 11–12 Commerce</p></div>
+      <div class="subj-card reveal" style="transition-delay:.3s"><span class="subj-emoji">🧮</span><h4>Mental Maths</h4><p>Class 4–8 Foundation</p></div>
+      <div class="subj-card reveal" style="transition-delay:.35s"><span class="subj-emoji">🏆</span><h4>JEE / NEET Prep</h4><p>Foundation + Advanced</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- BATCH & FEES -->
+<section id="fees">
+  <div class="section-inner">
+    <div class="text-center reveal">
+      <span class="section-tag">Batches & Fees</span>
+      <h2 class="section-title">Simple, <span class="highlight">Transparent</span> Pricing</h2>
+      <p class="section-sub">No hidden fees. Choose the batch that suits your child's class and goals.</p>
+    </div>
+    <div class="fees-grid">
+      <div class="fee-card reveal">
+        <div class="fee-class">Foundation</div>
+        <div class="fee-title">Class 6–8 Batch</div>
+        <div class="fee-price"><sup>₹</sup>1,500<span>/month</span></div>
+        <hr class="fee-divider">
+        <ul class="fee-features">
+          <li>Maths + Science (General)</li>
+          <li>3 days/week · 1.5 hrs/session</li>
+          <li>Monthly assessment</li>
+          <li>Study material included</li>
+          <li>WhatsApp doubt support</li>
+        </ul>
+        <a href="#contact" class="fee-cta">Enquire Now</a>
+      </div>
+      <div class="fee-card featured reveal" style="transition-delay:0.15s">
+        <div class="fee-badge">⭐ Most Popular</div>
+        <div class="fee-class">Board Batch</div>
+        <div class="fee-title">Class 9–10 Batch</div>
+        <div class="fee-price"><sup>₹</sup>2,500<span>/month</span></div>
+        <hr class="fee-divider">
+        <ul class="fee-features">
+          <li>Maths + Physics + Chemistry + Bio</li>
+          <li>5 days/week · 2 hrs/session</li>
+          <li>Bi-weekly mock tests</li>
+          <li>Board special revision series</li>
+          <li>Parent progress reports</li>
+          <li>Sample paper practice</li>
+        </ul>
+        <a href="#contact" class="fee-cta">Join This Batch</a>
+      </div>
+      <div class="fee-card reveal" style="transition-delay:0.3s">
+        <div class="fee-class">Advanced</div>
+        <div class="fee-title">Class 11–12 Batch</div>
+        <div class="fee-price"><sup>₹</sup>3,500<span>/month</span></div>
+        <hr class="fee-divider">
+        <ul class="fee-features">
+          <li>PCM / PCB (per subject available)</li>
+          <li>5 days/week · 2 hrs/session</li>
+          <li>JEE/NEET foundation coverage</li>
+          <li>DPP sheets daily</li>
+          <li>Full board paper analysis</li>
+          <li>1-1 mentor session monthly</li>
+        </ul>
+        <a href="#contact" class="fee-cta">Enquire Now</a>
+      </div>
+    </div>
+    <p style="text-align:center; color:var(--muted); font-size:0.82rem; margin-top:1.5rem;">
+      💬 Fee waivers available for meritorious students. Contact us to know more.
+    </p>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials" class="testi-section">
+  <div class="section-inner">
+    <div class="text-center reveal">
+      <span class="section-tag">Testimonials</span>
+      <h2 class="section-title">Words From Our <span class="highlight-gold">Families</span></h2>
+      <p class="section-sub">Real stories from students and parents in Gaur City 2.</p>
+    </div>
+    <div class="testi-grid">
+      <div class="testi-card reveal">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">My son went from 55% to 88% in Maths in just one term. The teachers explain everything from scratch. No question is considered silly here. Truly transformed his confidence.</p>
+        <div class="testi-author">
+          <div class="testi-avatar">RS</div>
+          <div>
+            <div class="testi-name">Rekha Sharma</div>
+            <div class="testi-meta">Parent · Class 10 student · Tower 12</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card reveal" style="transition-delay:0.1s">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">Best science tuition in Gaur City 2. The batch size is small so you actually get attention. Physics concepts that seemed impossible became clear in just a few weeks.</p>
+        <div class="testi-author">
+          <div class="testi-avatar">AK</div>
+          <div>
+            <div class="testi-name">Arjun Kumar</div>
+            <div class="testi-meta">Student · Class 12 PCM · Batch 2024</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card reveal" style="transition-delay:0.2s">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">Very affordable fees compared to other coaching in Noida, but the quality is top notch. My daughter secured 94% in boards. Highly recommend to all Gaur City 2 parents!</p>
+        <div class="testi-author">
+          <div class="testi-avatar">PM</div>
+          <div>
+            <div class="testi-name">Priya Mishra</div>
+            <div class="testi-meta">Parent · Class 12 student · 16th Avenue</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT / LOCATION -->
+<section id="contact">
+  <div class="section-inner">
+    <div class="text-center reveal">
+      <span class="section-tag">Find Us</span>
+      <h2 class="section-title">We're Right <span class="highlight">In Your Colony</span></h2>
+      <p class="section-sub">B-1008, 16th Avenue, Gaur City 2 — walkable from most residential towers.</p>
+    </div>
+    <div class="location-grid">
+      <div class="loc-card reveal">
+        <div class="loc-map">
+          <div class="map-pin-anim">📍</div>
+        </div>
+        <div class="loc-info">
+          <div class="loc-detail">
+            <div class="loc-icon">🏠</div>
+            <div>
+              <h4>Address</h4>
+              <p>B-1008, 16th Avenue, Gaur City 2<br>Greater Noida West, Ghaziabad – 201009</p>
+            </div>
+          </div>
+          <div class="loc-detail">
+            <div class="loc-icon">🕐</div>
+            <div>
+              <h4>Batch Timings</h4>
+              <p>Morning: 7 AM – 9 AM &nbsp;|&nbsp; Evening: 4 PM – 8 PM<br>Monday to Saturday</p>
+            </div>
+          </div>
+          <div class="loc-detail">
+            <div class="loc-icon">📞</div>
+            <div>
+              <h4>Demo Class</h4>
+              <p>First demo class is FREE. Call or WhatsApp to book your slot today.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="loc-right reveal" style="transition-delay:0.15s">
+        <a href="https://wa.me/919XXXXXXXXX?text=Hi%2C+I+want+to+book+a+free+demo+class" class="contact-card" target="_blank">
+          <div class="contact-card-icon whatsapp">💬</div>
+          <div>
+            <h4>WhatsApp Us</h4>
+            <p>Book a free demo class instantly</p>
+          </div>
+        </a>
+        <a href="tel:+91XXXXXXXXXX" class="contact-card">
+          <div class="contact-card-icon call">📞</div>
+          <div>
+            <h4>Call Us Now</h4>
+            <p>+91 XXXXX XXXXX · Mon–Sat, 9AM–8PM</p>
+          </div>
+        </a>
+        <a href="https://maps.app.goo.gl/X3f2XB1ynC9JUafV6" class="contact-card" target="_blank">
+          <div class="contact-card-icon maps">🗺️</div>
+          <div>
+            <h4>Get Directions</h4>
+            <p>B-1008, 16th Ave – Open in Google Maps</p>
+          </div>
+        </a>
+        <div class="contact-card" style="cursor:default;">
+          <div class="contact-card-icon" style="background:rgba(245,158,11,0.15);">✉️</div>
+          <div>
+            <h4>Email Us</h4>
+            <p>findyourgravity@gmail.com</p>
+          </div>
+        </div>
+        <div style="background:linear-gradient(135deg,rgba(26,86,219,0.2),rgba(34,211,238,0.1)); border:1px solid rgba(34,211,238,0.2); border-radius:14px; padding:1.2rem; text-align:center;">
+          <div style="font-size:1.5rem; margin-bottom:0.5rem;">🎁</div>
+          <div style="font-family:'Syne',sans-serif; font-weight:700; margin-bottom:0.3rem;">First Demo Class — FREE!</div>
+          <div style="color:var(--muted); font-size:0.82rem;">No commitment. Just come, see, and decide.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="#" class="logo">
+          <div class="logo-icon">FG</div>
+          <div class="logo-text">
+            <span>Find Your Gravity</span>
+            <span>Scholars' Hub · Gaur City 2</span>
+          </div>
+        </a>
+        <p>Maths & Science coaching that builds real understanding, not just exam tricks. Trusted by Gaur City 2 families since 2017.</p>
+        <div class="social-links">
+          <a href="#" class="social-link">📘</a>
+          <a href="#" class="social-link">📸</a>
+          <a href="#" class="social-link">▶️</a>
+          <a href="https://wa.me/919XXXXXXXXX" class="social-link">💬</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#programs">Programs</a></li>
+          <li><a href="#subjects">Subjects</a></li>
+          <li><a href="#fees">Batch Fees</a></li>
+          <li><a href="#testimonials">Reviews</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Batches</h4>
+        <ul>
+          <li><a href="#fees">Class 6–8 Foundation</a></li>
+          <li><a href="#fees">Class 9–10 Board</a></li>
+          <li><a href="#fees">Class 11–12 PCM/PCB</a></li>
+          <li><a href="#fees">Crash Course</a></li>
+          <li><a href="#fees">One-on-One</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 Find Your Gravity Scholars' Hub · B-1008, 16th Ave, Gaur City 2, Ghaziabad</p>
+      <p>Website by <a href="#">OnlineLao</a> · onlinelao.in</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+// ─── ANIMATED PARTICLE BG ───
+const canvas = document.getElementById('bg-canvas');
+const ctx = canvas.getContext('2d');
+let W, H, particles = [], symbols = ['∑','∫','π','∞','√','Δ','∂','λ','θ','φ','ℏ','∇','⊕','α','β','γ','E=mc²','F=ma','v=u+at'];
+
+function resize() { W = canvas.width = window.innerWidth; H = canvas.height = window.innerHeight; }
+window.addEventListener('resize', resize); resize();
+
+class Particle {
+  constructor() { this.reset(); }
+  reset() {
+    this.x = Math.random() * W; this.y = Math.random() * H;
+    this.sym = symbols[Math.floor(Math.random() * symbols.length)];
+    this.size = Math.random() * 14 + 10;
+    this.speed = Math.random() * 0.3 + 0.1;
+    this.opacity = Math.random() * 0.3 + 0.05;
+    this.dx = (Math.random() - 0.5) * 0.4;
+  }
+  update() {
+    this.y -= this.speed; this.x += this.dx;
+    if (this.y < -30) { this.y = H + 30; this.x = Math.random() * W; }
+  }
+  draw() {
+    ctx.save();
+    ctx.globalAlpha = this.opacity;
+    ctx.fillStyle = Math.random() > 0.5 ? '#22d3ee' : '#1a56db';
+    ctx.font = `${this.size}px 'DM Sans', monospace`;
+    ctx.fillText(this.sym, this.x, this.y);
+    ctx.restore();
+  }
+}
+
+for (let i = 0; i < 55; i++) particles.push(new Particle());
+
+function animate() {
+  ctx.clearRect(0, 0, W, H);
+  particles.forEach(p => { p.update(); p.draw(); });
+  requestAnimationFrame(animate);
+}
+animate();
+
+// ─── SCROLL REVEAL ───
+const reveals = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); } });
+}, { threshold: 0.1 });
+reveals.forEach(r => observer.observe(r));
+
+// ─── HAMBURGER ───
+function toggleMenu() {
+  alert('Menu: Programs | Why Us | Subjects | Batches | Contact\n\n📞 Call: +91-XXXXXXXXXX');
+}
+
+// ─── NAV SCROLL ───
+window.addEventListener('scroll', () => {
+  const nav = document.querySelector('nav');
+  nav.style.background = window.scrollY > 50 ? 'rgba(5,12,46,0.97)' : 'rgba(5,12,46,0.85)';
+});
+</script>
+</body>
+</html>
